@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>למ״ד · Lamed</title>
+<style>
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f2f4f8;color:#1c1c1e;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+  .card{background:#fff;border-radius:20px;padding:32px 24px;max-width:380px;margin:16px;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+  .logo{width:64px;height:64px;border-radius:14px;background:#0b5cad;color:#fff;font-size:38px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+  h1{font-size:22px;margin:14px 0 6px}
+  p{color:#555;line-height:1.5;margin:6px 0}
+  a.btn{display:block;background:#0b5cad;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:15px;border-radius:12px;margin:22px 0 12px}
+  .small{font-size:13px;color:#888}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">ל</div>
+  <h1 id="t">פותחים את למ״ד…</h1>
+  <p id="he"></p>
+  <p id="ar" dir="rtl"></p>
+  <p id="en" dir="ltr"></p>
+  <a class="btn" id="open" href="#">פתח בלמ״ד · افتح Lamed · Open Lamed</a>
+  <p class="small">אם לא קורה כלום, פתח את הקישור באייפון שבו מותקנת האפליקציה.<br>إذا ما صار شي، افتح الرابط على الآيفون اللي عليه التطبيق.<br>If nothing happens, open this link on the iPhone that has the app.</p>
+</div>
+<script>
+  // Email links land here, then go on to the app. The one-time token is used only by the app,
+  // so email scanners that open links can't use it up.
+  var q = new URLSearchParams(location.search);
+  var page = location.pathname.replace(/^\/|\.html$/g, '') || 'reset';
+  var host = page === 'confirm' ? 'confirm' : 'reset';
+  var target = 'lamed://' + host + '?' + q.toString();
+  document.getElementById('open').href = target;
+  var texts = host === 'reset'
+    ? ['כדי לבחור סיסמה חדשה, פתח את האפליקציה.', 'لتختار كلمة سر جديدة، افتح التطبيق.', 'Open the app to choose a new password.']
+    : ['כדי לאשר את המייל שלך, פתח את האפליקציה.', 'لتأكيد إيميلك، افتح التطبيق.', 'Open the app to confirm your email.'];
+  ['he','ar','en'].forEach(function(id,i){ document.getElementById(id).textContent = texts[i]; });
+  if (q.get('token_hash')) setTimeout(function(){ location.href = target; }, 300);
+</script>
+</body>
+</html>
